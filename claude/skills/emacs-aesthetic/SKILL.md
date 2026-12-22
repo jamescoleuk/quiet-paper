@@ -109,7 +109,7 @@ Set the package's options before you change its faces. Options decide the layout
 
 Apply each change to the running Emacs first, with `emacsclient -s server --eval '(progn ...)'`. After a palette change, load the theme again with `(load-theme 'modus-flexoki-light t)`. Then write the same form into the init file. Never restart the user's Emacs. If a change needs a restart to show, say so in the report.
 
-The user is learning Emacs. Show each form you add, and say in one line what it does.
+Show the user each form you add, and say in one line what it does.
 
 ### 5. Gate
 

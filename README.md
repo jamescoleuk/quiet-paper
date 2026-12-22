@@ -2,7 +2,7 @@
 
 Quiet Paper is a layer over the [Modus Flexoki](https://github.com/dpassen/modus-flexoki) light theme for GNU Emacs. It makes a frame calm enough to work in all day: one paper ground, one ink, two greys and one blue accent. Colour stays on the things that need action, such as a failing check or an overdue task.
 
-You install it beside the theme and turn on one mode. The README covers the install, the settings behind the screenshots, the optional action row and the options.
+You install it beside the theme and turn on one mode. This README covers the install, the configuration behind the screenshots, the optional action row and the options.
 
 ![An Org document in Quiet Paper: a serif body at a reading measure, headings in the ink, a ruled table in the mono](screenshots/org.png)
 
@@ -15,7 +15,7 @@ Quiet Paper changes two things.
 
 Each face is set only after its package loads, and again after every theme load. A package that you do not use is left alone.
 
-The face settings read colours by their Modus role names, for example `fg-main` for the ink and `bg-dim` for the surface tone. They therefore also work over the plain `modus-operandi` theme. Only the palette changes are Flexoki colours.
+The faces take their colours from Modus role names, for example `fg-main` for the ink and `bg-dim` for the surface tone. They therefore also work over the plain `modus-operandi` theme. Only the palette changes are Flexoki colours.
 
 ## Requirements
 
@@ -54,7 +54,7 @@ Then restart Emacs. The first start downloads the packages.
 
 The order of `quiet-paper-mode` and `load-theme` does not matter. If the theme is already on, the mode loads it again with the new palette.
 
-## The settings behind the screenshots
+## The configuration behind the screenshots
 
 [`examples/init.el`](examples/init.el) is the init file that made the screenshots, tested in a clean profile. It sets these things:
 
@@ -65,11 +65,11 @@ The order of `quiet-paper-mode` and `load-theme` does not matter. If the theme i
 - Org with org-modern, mixed-pitch and Olivetti
 - Magit
 
-Quiet Paper sets faces only. The settings of other packages stay in your own init file, where you can see and change each one. Copy one block at a time and restart Emacs to see what it does.
+Quiet Paper sets faces only. The configuration of other packages stays in your own init file, where you can see and change each part. Copy one block at a time and restart Emacs to see what it does.
 
 ## The action row
 
-The action row is a flat row of one-click actions at the top of the frame. It takes the place of the tool bar. On macOS the native tool bar draws a round button behind every icon and stands about 70 pixels tall. The action row is drawn by Emacs, so it follows the theme.
+The action row is a flat row of one-click actions at the top of the frame. It takes the place of the tool bar. On macOS, the tool bar of Emacs has a round button behind every icon and is about 70 pixels tall. Emacs draws the action row itself, so the row follows the theme.
 
 ![The action row above a completion list: grey outline icons with muted labels, the selected candidate in a neutral fill, matches in blue](screenshots/completion.png)
 
@@ -93,6 +93,8 @@ To change the items, set `quiet-paper-action-row-items`. Each item is a list of 
 An icon is an SVG fragment on a 24 by 24 grid, drawn with a 1.5 stroke and no fill. Write `currentColor` where a fragment needs the icon colour as a fill.
 
 A tooltip can also be a function that returns a string. To show a count or a dot after a label, set `quiet-paper-action-row-status-function` to a function that takes an item's key. When that status changes, call `quiet-paper-action-row-refresh`.
+
+For a native Mac toolbar in place of the row, see [Emacs Widgets](https://github.com/jamescoleuk/emacs-widgets). Turn on only one of the two.
 
 ## Your own changes
 
