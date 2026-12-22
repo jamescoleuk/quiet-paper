@@ -1,0 +1,59 @@
+#+title: Papo-secos, and a plan for the week
+#+author: Sample document
+#+date: 2026-10-30
+#+filetags: :bread:sample:
+
+A fixture for the org prose surface: every kind of element the rules speak about, on one screen. The body is set in the prose face at a reading measure. Nothing here is private, so the screenshot can be shared.
+
+* Dough
+:PROPERTIES:
+:yield: 8 rolls
+:END:
+
+Papo-secos are the small Portuguese rolls with a deep crease down the middle, sold by the bag every morning. The crust is thin and crackles; the crumb is soft and a little chewy. The crease comes from folding the shaped roll in half and baking it crease-side up.
+
+** Ingredients
+
+| Ingredient     | Quantity | Note                      |
+|----------------+----------+---------------------------|
+| Strong flour   |    500 g | or 450 g plus cornflour   |
+| Water          |    325 g | 65% hydration             |
+| Fresh yeast    |     10 g | or 4 g instant            |
+| Salt           |     10 g |                           |
+| Sugar          |      5 g | for the crust colour      |
+|----------------+----------+---------------------------|
+| Total          |    850 g |                           |
+
+** Method
+*** Mix and knead
+Mix everything but the salt, rest 20 minutes, add the salt and knead until smooth. The dough should be tacky, not sticky; resist adding flour. Use the =windowpane= test: a piece stretched thin should let light through without tearing.
+
+*** Shape
+Divide into 100 g pieces, pre-shape round, rest 15 minutes, then shape into ovals. Roll a crease with the handle of a wooden spoon and fold.
+
+#+begin_quote
+The crease is the whole point. Press deeper than feels right; it opens in the oven.
+#+end_quote
+
+** Bake
+Bake at 240 °C with steam for 10 minutes, then 8 more without. See [[https://en.wikipedia.org/wiki/Papo-seco][the article]] for history.
+
+#+begin_src elisp
+(defun bake (rolls minutes)
+  "Bake ROLLS for MINUTES at 240 degrees, with steam for the first ten."
+  (dolist (roll rolls)
+    (oven-put roll :steam (< minutes 10))))
+#+end_src
+
+* Plan for the week
+** TODO Buy strong flour and fresh yeast :errand:
+SCHEDULED: <2026-10-31 Sat>
+** NEXT Make the sponge the night before :bread:
+DEADLINE: <2026-11-01 Sun>
+- [X] clear the counter
+- [ ] weigh the flour
+- [ ] set the alarm for 06:30
+** DONE Read the ~org-modern~ docs on labels :emacs:
+CLOSED: [2026-10-29 Thu 18:12]
+** TODO [#A] Write up the timings :bread:
+A short note with the schedule from the timeline, so the next bake needs no thinking. The /second/ bake is always better than the first, and the *third* is the one to write down.
