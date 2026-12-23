@@ -94,7 +94,7 @@ An icon is an SVG fragment on a 24 by 24 grid, drawn with a 1.5 stroke and no fi
 
 A tooltip can also be a function that returns a string. To show a count or a dot after a label, set `quiet-paper-action-row-status-function` to a function that takes an item's key. When that status changes, call `quiet-paper-action-row-refresh`.
 
-For a native Mac toolbar in place of the row, see [Emacs Widgets](https://github.com/jamescoleuk/emacs-widgets). Turn on only one of the two.
+For a native Mac toolbar in place of the row, see [Lintel](https://github.com/jamescoleuk/emacs-lintel). Turn on only one of the two.
 
 ## Your own changes
 
